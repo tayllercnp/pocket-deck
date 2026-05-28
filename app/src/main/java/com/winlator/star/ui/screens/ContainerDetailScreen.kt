@@ -118,7 +118,7 @@ fun ContainerDetailScreen(
                 onShowGfxConfig = { showGraphicsDriverConfig = true },
                 onShowDxvkConfig = { showDxvkConfig = true },
                 onShowWineD3DConfig = { showWineD3DConfig = true },
-                onShowFpsConfig = { showFpsConfig = true }
+                onShowFpsConfig = { showFpsConfig = true },
             )
 
             // ── Tabs ───────────────────────────────────────────────────────────
@@ -274,11 +274,22 @@ private fun TopLevelFields(
                 }
             }
             IconButton(onClick = {
-                val wrapper = StringUtils.parseIdentifier(viewModel.selectedDXWrapper)
+                val wrapper = StringUtils.parseIdentifier(viewModel.selectedDXWrapper ?: "")
                 if (wrapper.contains("dxvk")) onShowDxvkConfig() else onShowWineD3DConfig()
             }) {
                 Icon(Icons.Default.Settings, contentDescription = null)
             }
+        }
+        Spacer(Modifier.height(8.dp))
+
+        // LSFG (Lossless Scaling Frame Generation)
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Switch(
+                checked = viewModel.lsfgEnabled,
+                onCheckedChange = { viewModel.lsfgEnabled = it }
+            )
+            Spacer(Modifier.width(8.dp))
+            Text(stringResource(R.string.lsfg_enabled), modifier = Modifier.weight(1f))
         }
         Spacer(Modifier.height(8.dp))
 
@@ -1410,4 +1421,5 @@ internal fun FpsCounterConfigDialog(
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(android.R.string.cancel)) } }
     )
 }
+
 
