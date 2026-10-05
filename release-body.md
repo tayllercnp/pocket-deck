@@ -3,32 +3,64 @@
 </p>
 
 <p align="center">
-<img src="https://img.shields.io/badge/release-3.1.6--pre1-ff3d8b?style=for-the-badge" alt="3.1.6-pre1" />
+<img src="https://img.shields.io/badge/release-3.1.6--pre2-ff3d8b?style=for-the-badge" alt="3.1.6-pre2" />
 &nbsp;<img src="https://img.shields.io/badge/update-app--side%20%C2%B7%20no%20ImageFS%20reinstall-2dd4bf?style=for-the-badge" alt="app-side update" />
-&nbsp;<img src="https://img.shields.io/badge/Headless%20Steam-new%20launch%20option-22c55e?style=for-the-badge" alt="Headless Steam" />
+&nbsp;<img src="https://img.shields.io/badge/Wayland-xdg--shell%20v3-22c55e?style=for-the-badge" alt="Wayland xdg-shell v3" />
+&nbsp;<img src="https://img.shields.io/badge/SteamLite-Steam%20Input-22c55e?style=for-the-badge" alt="SteamLite Steam Input" />
 &nbsp;<img src="https://img.shields.io/badge/pre--release-beta-f59e0b?style=for-the-badge" alt="pre-release" />
 </p>
 
-# Bannerlator 3.1.6-pre1
+# Bannerlator 3.1.6-pre2
 
 Run Windows apps and games on Android — no PC and no root required.
 
-**3.1.6-pre1 is the Headless Steam pre-release.** Steam games get a second online launch option next to SteamLite: **Headless Steam** runs the game on the app's own signed-in Steam session — no Steam client window, sign-in in under a second, cloud saves, stats and achievements on the real account — and it is the first build where a Steam game's **Find Servers** browser works on this path, at full speed. The browser lives in the new **v13 Proton layers** (the in-app catalog default from today). Also in this build: the **Box64EC** picker (an experimental second x86-64 translator next to FEXCore), a Headless Steam entry in the Log Manager, and a handful of launch fixes.
+**3.1.6-pre2 adds Steam Input for SteamLite and a Wayland fix for the newest Wine layers.** SteamLite games can now take your controller through Valve's own **Steam Input** layer, toggled per game. On the display side, Bannerlator's Wayland compositor now speaks **xdg-shell version 3**, which the new **Proton-CachyOS 11.0-20261005** layer needs to open a window at all — so CachyOS now runs on Wayland as well as X11. Everything from 3.1.6-pre1 (Headless Steam, the server browser, Box64EC, the AnTuTu APK) is included.
 
-- **Headless Steam:** pick it in the launch popup for any Steam shortcut (Headless Steam / SteamLite / Goldberg / Raw). Needs the **v13 layers**.
-- **Server browser:** Counter-Strike: Source lists thousands of servers, filters and joins — 316 to 376 fps while the list refreshes, matching SteamLite.
-- **VAC:** Headless Steam is **not** VAC-protected (Valve's Android client has no VAC runtime). VAC-secured servers may still admit you; for a VAC session use **SteamLite**.
-- **Box64EC (experimental, unofficial):** a selectable x86-64 translator on arm64ec containers, built by The412Banner from the box64 project's work-in-progress ARM64EC target.
-- **Fixes:** a stray container folder no longer crashes the app at launch; a quick relaunch no longer reports "Steam client must be running".
-- **Four APKs:** a new **AnTuTu** build (`com.antutu.ABenchMark`) joins standard, PuBG and Ludashi — same app, a different package name for devices that key performance modes on it.
+- **SteamLite Steam Input:** a per-game toggle and layout pick in the SteamLite launch options. Needs the **SteamLite v8** package (the app offers the update).
+- **Wayland xdg-shell v3:** windows and pop-ups from Wine builds that require it now open; older layers are unaffected.
+- **Proton-CachyOS 11.0-20261005:** a new layer on CachyOS's Proton-EM-based Wine, arm64ec and x86_64, in the catalog now.
 
-<!-- update-summary: Bannerlator 3.1.6-pre1: Headless Steam, a second online launch option for Steam games on the app's own signed-in session (needs the new v13 Proton layers from the catalog) with a working server browser; Box64EC experimental x86-64 translator picker; Headless Steam log in the Log Manager; launch fixes. -->
+<!-- update-summary: Bannerlator 3.1.6-pre2: SteamLite Steam Input (per-game toggle, needs SteamLite v8); Wayland compositor xdg-shell v3 so the new Proton-CachyOS 11.0-20261005 layer runs on Wayland; plus everything from 3.1.6-pre1 (Headless Steam, server browser, Box64EC, AnTuTu APK). -->
 
-> ✅ **Nothing to set up.** Update the app, then accept the **v13** layer update the catalog offers for the Proton 11 layers you use (a revert snapshot is kept). Headless Steam appears in the launch popup of Steam shortcuts once you are signed in to Steam in the app. Everything else you have — containers, SteamLite, Goldberg — is unchanged.
+> ✅ **Nothing to set up.** Update the app. When you next launch a SteamLite game the app offers **SteamLite v8** — accept it to get Steam Input (games that don't use it behave exactly as before). The new CachyOS layer is in the catalog under Proton.
 
 > 📘 **Guides:** [OpenGL games now run 4 to 5 times faster](https://the412banner.github.io/Bannerlator/fast-opengl/) · [LSFG Native Made Simple](https://the412banner.github.io/Bannerlator/lsfg-native-guide.html)
 
 # What's New — everything since 3.1.5
+
+## 🆕 New in pre2
+
+## 🎮 SteamLite: Steam Input
+
+SteamLite runs Valve's Windows Steam client inside the container, and now it can hand your controller to the game the way Steam on PC does — through **Steam Input**, Valve's controller layer, with a layout applied.
+
+- **Where:** the SteamLite launch options of a Steam game have a **Steam Input** toggle and a layout pick. Off by default.
+- **When to use it:** games that only read controllers through Steam Input, or when you want Steam's remapping. **Keep it off for games that already read a controller themselves** — with it on, such a game can see two pads at once.
+- **Default layout:** a plain gamepad layout, so the pad stays a pad. The *gamepad + mouse* layout (right stick moves the mouse, buttons press keys) is there for mouse-only games.
+- **Needs SteamLite v8** — the package now carries Valve's `SDL3.dll` and four controller layouts next to the client, and the agent switches Steam Input on for the game before it starts. Without the toggle the agent behaves exactly like v7, so older app builds are unaffected by the update.
+
+> ✅ **Device-tested** on the Pocket FIT with *Left 4 Dead 2* online through SteamLite: the layout is applied, Steam confirms it, a full match played and exited cleanly.
+
+## 🪟 Wayland: xdg-shell version 3
+
+Every window on Wayland is created through the **xdg-shell** protocol. Bannerlator's compositor offered version 1 and only pretended to support pop-ups and their positioning; the Wayland driver in the newest Wine (the CachyOS 11.0-20261005 layer) refuses anything below version 3, so it could not create a single window — the desktop died and the game reported *exited before rendering*.
+
+- The compositor now implements **positioners** (size, anchor, gravity, offset, the version-3 extras), real **pop-up windows** (placed against their parent, kept on screen, drawn above it, touchable) and **`reposition`**, and advertises version 3.
+- Layers that ask for version 1 or 2 still get exactly that, so every existing layer behaves as before.
+
+> ✅ **Device-tested** on the Pocket FIT: *Insane 2* on Wayland with the new CachyOS layer (≈1,400 fps on the menu, controller working) and, as a regression check, on the v13 Proton 11.0-2 layer.
+
+## 📦 New compatibility layer — Proton-CachyOS 11.0-20261005
+
+A new, separate **Proton-CachyOS** layer next to the 20260703 one (both stay): the Wine of CachyOS's release `cachyos-11.0-20261005-slr`, which is now **rebased on Proton-EM**, with our full Android stack ported onto it. **arm64ec and x86_64**, versionCode 13, in the in-app catalog now. Release notes: [bionic layers v13](https://github.com/The412Banner/proton-wine/releases/tag/build-bionic-layers-20261004-v13).
+
+- **Wayland needs this build** (3.1.6-pre2 or newer) — on older app builds use X11 with this layer.
+- **Controller fix** — the new upstream base made XInput skip the pads Bannerlator's *Exclusive XInput* hides from DirectInput, so the controller vanished entirely; that change is reverted in the layer.
+- **x86_64 start-up fix** — the new base looks for the 64-bit Wine launcher in a folder the Android layers don't have, so nothing could start (*failed to start wineboot*); the layer keeps the working location.
+
+> ✅ **Device-tested** on the Pocket FIT: arm64ec on X11 and Wayland, x86_64 (box64) on X11 — *Insane 2* with the controller each time.
+
+## 🧩 From 3.1.6-pre1
 
 ## 🎮 Headless Steam: the app's own Steam session hosts the game
 
@@ -72,10 +104,12 @@ Every release now ships four builds of the same app under different package name
 
 ## ⚠️ Carried over — still open
 
-- **Headless Steam:** not VAC-protected (by construction — see above); Proton 10 layers have no Steam bridge; voice chat untested; only Counter-Strike: Source has been run through a full online session so far.
+- **SteamLite Steam Input:** tested on Left 4 Dead 2; games that *only* speak Steam Input have not been run through it yet.
+- **xdg-shell v3:** pop-ups take no input grab and never take keyboard focus; the "resize to fit" placement rule is not implemented (pop-ups slide or flip back on screen instead).
+- **Headless Steam:** not VAC-protected (by construction); Proton 10 layers have no Steam bridge; voice chat untested; only Counter-Strike: Source has been run through a full online session so far.
 - **Server browser:** LAN tab scans the common Source ports by broadcast only; the Friends tab is empty on this path.
 - **Box64EC:** experimental — no performance work yet beyond the fast-engine hookup.
-- Everything listed as open in 3.1.5 is unchanged: Cutscenes / Codecs (FFmpeg arm64ec only, box64 fix pending upstream), X11 cursor items, save-sync device checks, Fast OpenGL's 32-bit-only setups, the Wayland items, and the Linux Steam client items from 3.1.3.
+- Everything listed as open in 3.1.5 is unchanged: Cutscenes / Codecs (FFmpeg arm64ec only), X11 cursor items, save-sync device checks, Fast OpenGL's 32-bit-only setups, the Wayland items, and the Linux Steam client items from 3.1.3.
 
 <details>
 <summary><b>📦 Where to get Proton 9</b> (tap to expand)</summary>
@@ -100,6 +134,8 @@ Install it via **Containers → download icon → install the `.wcp`**. It also 
 
 **The Codecs setting** is modelled on **Pipetto-crypto**'s winedmo backport for Proton 9 (winlator `a81fae78`): the pseudo-components in the Win Components list and the `WINE_USE_DMO` name. No code was copied; the Compose UI and plumbing are new.
 
+**Proton-CachyOS 11.0-20261005** is the **CachyOS** team's (wine-cachyos, rebased on **Proton-EM**) on **Valve**'s Proton; our Android stack is ported on top. **SteamLite Steam Input** drives Valve's own controller layer; `SDL3.dll` and the four controller layouts in the package are **Valve**'s, unmodified. The xdg-shell v3 compositor work is ours, following the **wayland-protocols** xdg-shell specification.
+
 **box64** is **ptitSeb**'s; the GStreamer-wrapper fix is ours and submitted upstream as [#4528](https://github.com/ptitSeb/box64/pull/4528). **FEXCore** is the FEX-Emu team's; the 2609-unix package is the catalog build with its unixlib pair.
 
 **XInput 2 raw mouse** follows what **GameNative** and **WinNative** already do in their X servers, extended with touch and stylus raw motion. **Colour cursors** came from a Discord #bugs report of black-and-white cursors in Kingdom Come and the Gothic Remake — thank you to the reporter.
@@ -110,4 +146,4 @@ Everything credited in 3.1.4 still applies: Fast OpenGL (Mesa, Banners-Turnip, W
 
 ---
 
-*Entirely app-side — no ImageFS reinstall. Install over 3.1.4 or any earlier 3.1.x; everything carries over. Then take the v12 layer update from the catalog.*
+*Entirely app-side — no ImageFS reinstall. Install over 3.1.6-pre1 or any earlier 3.1.x; everything carries over. Then take the v13 layer updates from the catalog.*
